@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechStore - Online Shopping</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f7f6ff;
+    color: #10102d;
+}
+
+.navbar {
+    height: 65px;
+    background: #080e35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    color: white;
+    box-shadow: 0 3px 10px #aaa;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #c13cff;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    font-weight: bold;
+}
+
+.nav-links a:first-child {
+    background: linear-gradient(90deg,#a000ff,#6415db);
+    border-radius: 15px;
+    box-shadow: 0 0 12px #a000ff;
+}
+
+.search {
+    width: 300px;
+    padding: 12px 18px;
+    border-radius: 25px;
+    border: none;
+    background: #26345d;
+    color: white;
+    font-size: 14px;
+}
+
+.login {
+    background: linear-gradient(90deg,#a000ff,#6415db);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    padding: 20px 22px;
+}
+
+.sidebar {
+    width: 200px;
+    height: 402px;
+    background: white;
+    border: 1px solid #d8c9ff;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px #ddd;
+    flex-shrink: 0;
+}
+
+.sidebar h3 {
+    background: linear-gradient(90deg,#7014d9,#5011bd);
+    color: white;
+    padding: 16px;
+    font-size: 18px;
+}
+
+.categories {
+    padding: 10px;
+}
+
+.categories div {
+    padding: 11px 8px;
+    font-size: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.categories div:first-child {
+    background: #eadfff;
+    color: #5a16bf;
+    font-weight: bold;
+}
+
+.categories div:hover {
+    background: #eadfff;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+.banner {
+    height: 224px;
+    border-radius: 15px;
+    background:
+    radial-gradient(ellipse at 75% 60%,#0879e9 0%,transparent 45%),
+    linear-gradient(110deg,#07103f,#001c65,#3210a5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 48px;
+    color: white;
+    overflow: hidden;
+    position: relative;
+}
+
+.banner-text {
+    z-index: 2;
+}
+
+.banner h1 {
+    font-size: 46px;
+    line-height: 1.05;
+}
+
+.banner h1 span {
+    color: #24b9ff;
+    font-style: italic;
+    font-size: 65px;
+}
+
+.banner p {
+    font-size: 21px;
+    margin: 8px 0 12px;
+}
+
+.shop-btn {
+    display: inline-block;
+    background: linear-gradient(90deg,#bc00ff,#16a8ff);
+    padding: 10px 22px;
+    border-radius: 25px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 0 12px #a000ff;
+}
+
+.banner img {
+    width: 47%;
+    height: 200px;
+    object-fit: contain;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.card {
+    background: white;
+    height: 205px;
+    border-radius: 13px;
+    border: 1px solid #e2d8ff;
+    padding: 12px;
+    position: relative;
+    box-shadow: 0 3px 8px #e0d9f2;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px #cbb8ed;
+}
+
+.card img {
+    width: 100%;
+    height: 112px;
+    object-fit: contain;
+}
+
+.card h4 {
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.price {
+    color: #6510c8;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 3px;
+}
+
+.heart {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    font-size: 23px;
+    color: #283052;
+}
+
+.tag {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    background: #7115db;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+}
+
+.cart {
+    position: absolute;
+    right: 25px;
+    bottom: 7px;
+    padding: 6px 17px;
+    color: white;
+    background: linear-gradient(90deg,#a000ed,#5c18d5);
+    border: none;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.blue {
+    background: linear-gradient(90deg,#0074ff,#0750d7);
+}
+
+.green {
+    background: linear-gradient(90deg,#00a85c,#00bc79);
+}
+
+.orange {
+    background: linear-gradient(90deg,#ff7900,#ed5100);
+}
+
+.pink {
+    background: linear-gradient(90deg,#ff0080,#e52c83);
+}
+
+/* FOOTER */
+
+.footer {
+    background: #080e35;
+    color: white;
+    padding: 16px 30px 0;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1.4fr 1.1fr .8fr;
+    gap: 25px;
+}
+
+.footer-section {
+    border-right: 1px solid #b7b9d1;
+    padding: 0 15px;
+}
+
+.footer-section h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.footer-section p,
+.footer-section a {
+    color: white;
+    font-size: 13px;
+    line-height: 1.6;
+    text-decoration: none;
+}
+
+.footer-logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.footer-logo span {
+    color: #c13cff;
+}
+
+.copyright {
+    background: linear-gradient(90deg,#6415c9,#1a0b5d);
+    text-align: center;
+    padding: 10px;
+    margin: 14px -30px 0;
+    border-top: 1px solid #b744ff;
+    font-size: 13px;
+}
+
+@media(max-width:1000px) {
+    .nav-links {
+        gap: 5px;
+    }
+
+    .search {
+        width: 180px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+    .navbar {
+        height: auto;
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .container {
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+    }
+
+    .categories {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .banner {
+        height: auto;
+        min-height: 220px;
+        padding: 20px;
+    }
+
+    .banner h1 {
+        font-size: 30px;
+    }
+
+    .banner h1 span {
+        font-size: 38px;
+    }
+
+    .banner img {
+        width: 40%;
+    }
+
+    .products {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-section {
+        border-right: none;
+        border-bottom: 1px solid #555;
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">🛒 Tech<span>Store</span></div>
+
+    <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <input type="text" class="search"
+    placeholder="🔍 Search products...">
+
+    <button class="login">👤 Login</button>
+
+</header>
+
+<!-- MAIN SECTION -->
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h3>▦ Categories</h3>
+
+        <div class="categories">
+            <div>🏠 All Products</div>
+            <div>💻 Laptops</div>
+            <div>📱 Mobiles</div>
+            <div>🎧 Accessories</div>
+            <div>⌚ Smart Watches</div>
+            <div>🔊 Audio</div>
+            <div>🎮 Gaming</div>
+            <div>☷ Others</div>
+        </div>
+
+    </aside>
+
+    <main class="content">
+
+
+        <section class="banner">
+
+            <div class="banner-text">
+
+                <h1>
+                    Upgrade Your<br>
+                    <span>Tech Life</span>
+                </h1>
+
+                <p>Smarter. Faster. Better.</p>
+
+                <a href="#products" class="shop-btn">
+                    Shop Now →
+                </a>
+
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700"
+            alt="Laptop">
+
+        </section>
+
+        <!-- PRODUCT CARDS -->
+
+        <section class="products" id="products">
+
+            <div class="card">
+                <span class="tag">Best Seller</span>
+                <span class="heart">♡</span>
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400" alt="MacBook">
+                <h4>MacBook Air M2</h4>
+                <p class="price">₹89,999</p>
+                <button class="cart">🛒 Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <span class="heart">♡</span>
+                <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400" alt="iPhone">
+                <h4>iPhone 16</h4>
+                <p class="price">₹79,999</p>
+                <button class="cart blue">⚡ Buy Now</button>
+            </div>
+
+            <div class="card">
+                <span class="heart">♡</span>
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Headphones">
+                <h4>Sony Headphones</h4>
+                <p class="price">₹24,999</p>
+                <button class="cart green">🛒 Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <span class="heart">♡</span>
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Smart Watch">
+                <h4>Samsung Watch</h4>
+                <p class="price">₹19,999</p>
+                <button class="cart orange">⚡ Buy Now</button>
+            </div>
+
+            <div class="card">
+                <span class="heart">♡</span>
+                <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400" alt="AirPods">
+                <h4>AirPods Pro</h4>
+                <p class="price">₹24,900</p>
+                <button class="cart pink">🛒 Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <span class="heart">♡</span>
+                <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=400" alt="PS5">
+                <h4>PS5 Console</h4>
+                <p class="price">₹49,999</p>
+                <button class="cart green">⚡ Buy Now</button>
+            </div>
+
+            <div class="card">
+                <span class="heart">♡</span>
+                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400" alt="iPad">
+                <h4>iPad Air</h4>
+                <p class="price">₹54,999</p>
+                <button class="cart">🛒 Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <span class="heart">♡</span>
+                <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=400" alt="Gaming Mouse">
+                <h4>Gaming Mouse</h4>
+                <p class="price">₹2,499</p>
+                <button class="cart blue">⚡ Buy Now</button>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-section">
+            <div class="footer-logo">
+                🛒 Tech<span>Store</span>
+            </div>
+            <p>Your One-Stop Tech Destination!</p>
+        </div>
+
+        <div class="footer-section" id="about">
+            <h3>About Us</h3>
+            <p>
+                We bring the best technology
+                at the best prices.
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="#">Home</a> |
+            <a href="#products">Products</a> |
+            <a href="#about">About</a> |
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-section" id="contact">
+            <h3>Contact Information</h3>
+            <p>✉ support@techstore.com</p>
+            <p>☎ +91 98765 43210</p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Follow Us</h3>
+            <p>🔵 Facebook</p>
+            <p>🔴 YouTube</p>
+            <p>📸 Instagram</p>
+            <p>𝕏 Twitter</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 TechStore. All Rights Reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>
